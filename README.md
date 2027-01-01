@@ -31,9 +31,7 @@ You keep control of your writing. The goal is to reuse real details, preserve yo
 
 ## How it works
 
-![Obsidian syncs notes to Cloudflare R2 through Remotely Save. AI Search indexes them, and Codex retrieves passages through Cloudflare MCP to draft answers. A planned queue and Worker will index metadata in D1.](docs/architecture.png)
-
-**Planned:** [Date and metadata filters](docs/d1-plan.md) will let you list every matching note by date, type or organization. The orange path in the diagram shows this proposed addition.
+![Obsidian syncs notes to Cloudflare R2 through Remotely Save. AI Search indexes them, and Codex retrieves passages through Cloudflare MCP to draft answers.](docs/architecture.png)
 
 | Product | What it does for you |
 | --- | --- |

@@ -2,8 +2,6 @@
 
 You need Obsidian, Codex, Python 3.10 or newer, and your own Cloudflare account. Keep your private vault separate from this public repository.
 
-The current setup uses R2 and AI Search. The [planned D1 index](d1-plan.md) requires no setup today.
-
 ## Install the skill
 
 ```sh
