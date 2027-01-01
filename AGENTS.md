@@ -53,6 +53,10 @@ When code changes, document actual setup, required secrets, commands, and deploy
 
 Do not provision paid resources or deploy merely because this design describes them; follow the scope of the active user request. Finish authorized implementation and verification before reporting completion. Keep README.md and these instructions consistent with decisions actually made.
 
+## Planned D1 extension
+
+Follow [the metadata index plan](docs/d1-plan.md) for structured queries. Keep the existing AI Search workflow available independently. The proposed Worker consumes queue events only. Keep the README diagram and editable source aligned with deployment status.
+
 ## Implementation roadmap
 
 - [x] Create a private R2 bucket and AI Search instance in the personal Cloudflare account.
