@@ -1,0 +1,18 @@
+{
+  "name": "brag-index",
+  "main": "worker.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {"PREFIX": "vault/"},
+  "r2_buckets": [{"binding": "NOTES", "bucket_name": "brag-database"}],
+  "d1_databases": [{"binding": "DB", "database_name": "brag-entries", "database_id": "REPLACE_ME"}],
+  "queues": {
+    "producers": [{"binding": "EVENTS", "queue": "brag-index-events"}],
+    "consumers": [{
+      "queue": "brag-index-events", "max_batch_size": 5, "max_batch_timeout": 2,
+      "max_concurrency": 1, "max_retries": 4, "dead_letter_queue": "brag-index-errors"
+    }]
+  },
+  "triggers": {"crons": ["17 6 * * *"]}
+}

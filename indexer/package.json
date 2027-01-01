@@ -1,0 +1,14 @@
+{
+  "name": "brag-index",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.86.0"
+  }
+}

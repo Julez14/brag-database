@@ -11,6 +11,8 @@ Use cloud evidence to write in the user's voice. Present each drafted answer in 
 
 When the user asks to put something they wrote into the brag database, preserve the source text 1:1. Copy its wording, spelling, punctuation, order, links, and formatting; do not paraphrase, clean up, summarize, reorganize, or run the humanizer on it. Keep any required vault metadata outside the copied body, and do not add interpretive sections. If the source format must be converted to Markdown, preserve its text and structure as closely as the format allows. Check the saved body against the source before reporting completion. This rule applies to imports; drafting a new application answer remains a separate task.
 
+For historical imports record `imported` and `artifact_created_at` separately, plus `artifact_date_source`. Use the source creation timestamp or verified calendar day. If unknown, use explicit null for the artifact date. Preserve verified modification evidence in `source_modified`. Never infer original creation from import, publication, submission, or file sync. For original work, use `created` for authorship and change `updated` on body edits only.
+
 For resume imports, follow the `resume-builder` skill's creation-date metadata rule. Record the resume/source creation date and its provenance in YAML frontmatter separately from the date the vault note was imported. If the source date cannot be established, record it as unknown rather than treating the import date or filename as the resume's original date.
 
 ## Locate the library
@@ -22,6 +24,8 @@ If cloud configuration is missing, report the missing setup. Do not silently fal
 ## Retrieve evidence from the cloud
 
 Read [references/cloud-search.md](references/cloud-search.md) for the authenticated Cloudflare MCP workflow. Use the configured account and instance explicitly, even if the MCP server defaults to another account.
+
+For counts, lists, ranges, sorting or metadata filters, follow the D1 section in that reference. Use read-only SQL with the configured database. Report missing dates separately. For combined requests, constrain evidence to matching R2 keys and read the source for claims.
 
 Search for the experience or competency underlying the question, including differently worded versions. Combine semantic retrieval with exact names when useful. Inspect surrounding passages and the source's draft/final/hypothetical status. Follow up when a chunk is missing the question, dates, personal contribution, or outcome.
 

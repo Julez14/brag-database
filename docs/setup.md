@@ -67,6 +67,10 @@ python3 scripts/install.py --vault "$HOME/path/to/your-vault" \
 
 R2 upload and AI Search indexing are separate. A newly saved note becomes searchable after the next indexing job; trigger a sync manually when needed.
 
+## Optional date and metadata queries
+
+Follow the [D1 setup and seeding guide](d1.md) after connecting R2. Use a separate D1 database and queue per vault. Add the database UUID to each local installation using `--d1-id`. The installer only saves configuration. AI Search works independently of D1.
+
 ## Use it
 
 Open a new Codex conversation and ask:

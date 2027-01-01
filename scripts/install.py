@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--namespace")
     parser.add_argument("--bucket")
     parser.add_argument("--prefix")
+    parser.add_argument("--d1-id", help="Optional metadata index UUID in the configured account")
     parser.add_argument("--with-resume-builder", action="store_true",
                         help="Also install the optional resume-builder skill")
     args = parser.parse_args()
@@ -38,7 +39,8 @@ def main():
                                        "instance_id": "brag-database", "bucket": "brag-database",
                                        "prefix": "vault/"})
     for arg, key in [("account_id", "account_id"), ("instance", "instance_id"),
-                     ("namespace", "namespace"), ("bucket", "bucket"), ("prefix", "prefix")]:
+                     ("namespace", "namespace"), ("bucket", "bucket"), ("prefix", "prefix"),
+                     ("d1_id", "d1_id")]:
         value = getattr(args, arg)
         if value is not None:
             cloud[key] = value

@@ -31,7 +31,9 @@ You keep control of your writing. The goal is to reuse real details, preserve yo
 
 ## How it works
 
-![Obsidian syncs notes to Cloudflare R2 through Remotely Save. AI Search indexes them, and Codex retrieves passages through Cloudflare MCP to draft answers.](docs/architecture.png)
+![Obsidian syncs notes to R2. AI Search indexes passages while a queue and Worker maintain a D1 metadata index. Codex queries both through Cloudflare MCP.](docs/architecture.png)
+
+Ask “When did I handle a team disagreement?” to search passages by meaning. With the [optional D1 index](docs/d1.md), you can also ask “List every application I wrote in 2025.” Codex uses the original creation date where known and reports undated notes separately. A note counts once per file, even if two files describe the same application.
 
 | Product | What it does for you |
 | --- | --- |
@@ -39,6 +41,8 @@ You keep control of your writing. The goal is to reuse real details, preserve yo
 | **Remotely Save** | Syncs your notes across devices through Cloudflare, without Obsidian Sync. |
 | **Cloudflare R2** | Stores your notes in your own cloud bucket. |
 | **Cloudflare AI Search** | Indexes your Markdown and finds relevant passages by wording and meaning. |
+| **Cloudflare Queues + Worker** | Update the optional index when a note changes and check for missed changes daily. |
+| **Cloudflare D1 (optional)** | Lists, counts and sorts notes by date, type, organization or position. |
 | **Cloudflare MCP** | Gives Codex authenticated access to your cloud library. |
 | **Codex + the brag-database skill** | Uses past experiences to draft answers and saves only the answers you choose. |
 | **Resume builder (optional)** | Builds a tailored LaTeX resume from the same evidence and saves a Markdown copy only when asked. |

@@ -19,7 +19,8 @@ README.md is a concise introduction for someone who wants to clone and use the p
 - Use Cloudflare's maintained authenticated MCP server (`https://mcp.cloudflare.com/mcp`) to call the private AI Search API. It supports the required search without a custom Worker, custom MCP server, or public endpoint.
 - The `brag-database` skill defines cloud retrieval, answer drafting, and saving only on the user's explicit request.
 - The optional `resume-builder` skill uses the same cloud evidence and LaTeX layout. Only an explicit request to save or import a resume permits a Markdown note in the personal vault's `Resumes` folder.
-- Version 1 does not require D1, a separately managed Vectorize index, or automatic AI tag enrichment. AI Search handles the retrieval index.
+- For exact lists, filters and counts, use the optional D1 index through authenticated Cloudflare MCP. R2 is authoritative. A private queue consumer maintains D1 and reconciles daily. AI Search independently indexes passages.
+- Follow [D1 setup and seeding](docs/d1.md) for migrations, date rules, verification and rollback. Never use upload times for historical creation. Keep private configuration, note contents, identifiers and exports out of Git. Run `npm test` in `indexer/` with Node 22.13+ alongside the Python tests. Update both diagram formats together.
 - Start with original Markdown and user-authored template fields. Markdown frontmatter and inline tags are not automatically filterable AI Search attributes. Add stable R2 object metadata only if retrieval evaluation proves that filtering would help.
 - Codex must search the cloud through MCP. Do not silently substitute local vault search or assume a machine-specific path.
 
@@ -60,7 +61,7 @@ Do not provision paid resources or deploy merely because this design describes t
 - [x] Write and install the Codex application-answer skill.
 - [ ] Test cross-device sync, cloud-only retrieval, updates, deletions, and answer citations with fictional examples.
 - [ ] Evaluate retrieval on representative application and interview questions before adding filterable R2 metadata.
-- [ ] Bring in existing interview and application notes after the workflow is verified.
+- [x] Seed D1 from existing R2 notes and verify the eligible key set, date coverage and content hashes.
 
 ## Technical references
 
