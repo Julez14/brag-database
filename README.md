@@ -31,6 +31,10 @@ You keep control of your writing. The goal is to reuse real details, preserve yo
 
 ## How it works
 
+![Obsidian syncs notes to Cloudflare R2 through Remotely Save. AI Search indexes them, and Codex retrieves passages through Cloudflare MCP to draft answers.](docs/architecture.png)
+
+[Download the editable Excalidraw diagram](docs/architecture.excalidraw?raw=1)
+
 | Product | What it does for you |
 | --- | --- |
 | **Obsidian** | Gives you a familiar place to write and edit Markdown notes. |
